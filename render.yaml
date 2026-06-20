@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: carpredict-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://your-frontend.vercel.app   # ← update after frontend deploy
+      - key: PYTHON_VERSION
+        value: "3.10"
